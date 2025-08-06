@@ -36,12 +36,12 @@ export const Header = () => {
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              className="bg-green-100 text-green-700 px-4 py-2 rounded-lg font-medium hover:bg-green-200 transition-colors"
+            <motion.div
+              className="bg-green-500 text-white px-4 py-2 rounded-lg font-medium flex items-center space-x-2"
             >
-              Перейти на PRO
-            </motion.button>
+              <div className="w-2 h-2 bg-white rounded-full"></div>
+              <span>Все функции БЕСПЛАТНО</span>
+            </motion.div>
             <button className="text-blue-600 hover:text-blue-700 flex items-center space-x-1">
               <span>Вход</span>
               <User className="w-4 h-4" />
