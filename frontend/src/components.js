@@ -464,6 +464,7 @@ export const FAQSection = () => {
 // Main SmartCut Application Component
 export const SmartCutApp = () => {
   const [showNotification, setShowNotification] = useState(true);
+  const [activeTab, setActiveTab] = useState('import');
   
   // Mock data for workpieces
   const [workpieces, setWorkpieces] = useState([
@@ -524,8 +525,11 @@ export const SmartCutApp = () => {
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
             Калькулятор оптимального раскроя
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-gray-600 mb-2">
             Оптимизируйте использование материалов и сокращайте отходы
+          </p>
+          <p className="text-green-600 font-semibold">
+            🎉 Все PRO функции теперь БЕСПЛАТНЫ навсегда!
           </p>
         </motion.div>
 
@@ -547,7 +551,10 @@ export const SmartCutApp = () => {
         </motion.div>
 
         {/* Tab Section */}
-        <TabSection />
+        <TabSection activeTab={activeTab} setActiveTab={setActiveTab} />
+
+        {/* Tab Content */}
+        <TabContent activeTab={activeTab} />
 
         {/* Workpieces Table */}
         <DataTable
@@ -650,9 +657,34 @@ export const SmartCutApp = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="mt-8"
+          className="mt-8 space-y-4"
         >
           <CalculateButton />
+          
+          {/* Additional Free Features */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              className="bg-blue-100 text-blue-700 px-4 py-3 rounded-lg font-medium hover:bg-blue-200 transition-colors flex items-center justify-center space-x-2"
+            >
+              <Download className="w-4 h-4" />
+              <span>ЭКСПОРТ PDF</span>
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              className="bg-purple-100 text-purple-700 px-4 py-3 rounded-lg font-medium hover:bg-purple-200 transition-colors flex items-center justify-center space-x-2"
+            >
+              <div className="w-4 h-4 bg-current rounded-sm"></div>
+              <span>3D ВИЗУАЛИЗАЦИЯ</span>
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              className="bg-orange-100 text-orange-700 px-4 py-3 rounded-lg font-medium hover:bg-orange-200 transition-colors flex items-center justify-center space-x-2"
+            >
+              <div className="w-4 h-4 bg-current rounded-full"></div>
+              <span>РАСЧЕТ СТОИМОСТИ</span>
+            </motion.button>
+          </div>
         </motion.div>
       </main>
 
@@ -663,6 +695,7 @@ export const SmartCutApp = () => {
       <footer className="bg-white border-t border-gray-200 py-8 mt-12">
         <div className="max-w-4xl mx-auto px-4 text-center text-gray-600">
           <p>&copy; 2025 SmartCut.Pro - Калькулятор оптимального раскроя материалов</p>
+          <p className="text-sm mt-2 text-green-600">✨ Все функции доступны БЕСПЛАТНО и без ограничений!</p>
         </div>
       </footer>
     </div>
