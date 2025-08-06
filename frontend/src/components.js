@@ -407,15 +407,89 @@ export const SmartCutApp = () => {
         />
 
         {/* Cuts Table */}
-        <DataTable
-          title="Отрезки"
-          columns={cutColumns}
-          data={cuts.map((item, index) => ({ ...item, index: index + 1 }))}
-          onAddRow={addCut}
-          onDeleteRow={deleteCut}
-          downloadButton={true}
-          addButtonText="ДОБАВИТЬ ОТРЕЗОК"
-        />
+        <CollapsibleSection 
+          title="Отрезки:"
+          info={<Download className="w-4 h-4" />}
+        >
+          <div className="text-xs text-gray-500 mb-4 bg-gray-50 p-3 rounded">
+            Если у Вас большой список отрезков, используйте раздел "Импорт" для ввода данных.
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-blue-100 text-blue-900 text-sm">
+                  <th className="px-4 py-2 text-left font-medium">№</th>
+                  <th className="px-4 py-2 text-left font-medium">ДЛИНА ОТРЕЗКА</th>
+                  <th className="px-4 py-2 text-left font-medium">КОЛИЧЕСТВО</th>
+                  <th className="px-4 py-2 text-left font-medium">
+                    НАЗВАНИЕ<span className="text-green-500">*</span>
+                  </th>
+                  <th className="px-4 py-2 w-12"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {cuts.map((item, rowIndex) => (
+                  <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-blue-50' : 'bg-white'}>
+                    <td className="px-4 py-2">
+                      <span className="text-sm">{rowIndex + 1}</span>
+                    </td>
+                    <td className="px-4 py-2">
+                      <input
+                        type="number"
+                        value={item.length}
+                        className="w-full border-none bg-transparent text-sm focus:outline-none focus:ring-1 focus:ring-blue-300 rounded px-2 py-1"
+                        placeholder=""
+                      />
+                    </td>
+                    <td className="px-4 py-2">
+                      <input
+                        type="number"
+                        value={item.quantity}
+                        className="w-full border-none bg-transparent text-sm focus:outline-none focus:ring-1 focus:ring-blue-300 rounded px-2 py-1"
+                        placeholder=""
+                      />
+                    </td>
+                    <td className="px-4 py-2">
+                      <input
+                        type="text"
+                        value={item.name}
+                        className="w-full border-none bg-transparent text-sm focus:outline-none focus:ring-1 focus:ring-blue-300 rounded px-2 py-1"
+                        placeholder=""
+                      />
+                    </td>
+                    <td className="px-4 py-2">
+                      <button
+                        onClick={() => deleteCut(rowIndex)}
+                        className="text-red-500 hover:text-red-700"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          
+          <div className="flex space-x-2 mt-4">
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={addCut}
+              className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+            >
+              <Plus className="w-4 h-4" />
+              <span>ДОБАВИТЬ ОТРЕЗОК</span>
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="px-4 py-3 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors"
+            >
+              <Settings className="w-4 h-4" />
+            </motion.button>
+          </div>
+        </CollapsibleSection>
 
         {/* Calculate Button */}
         <motion.div
