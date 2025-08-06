@@ -1,0 +1,442 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Upload, 
+  Settings, 
+  ChevronDown, 
+  ChevronRight, 
+  Plus, 
+  X, 
+  Download,
+  Menu,
+  User,
+  Flag
+} from 'lucide-react';
+
+// Header Component
+export const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="bg-white shadow-sm border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 via-green-400 to-yellow-400 rounded-full flex items-center justify-center">
+              <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                <div className="w-3 h-3 bg-gradient-to-br from-blue-500 via-green-400 to-yellow-400 rounded-full"></div>
+              </div>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xl font-bold text-gray-900">SmartCut.Pro</span>
+              <span className="text-xs text-gray-500">Оптимизированные схемы раскроя</span>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <nav className="hidden md:flex items-center space-x-6">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              className="bg-green-100 text-green-700 px-4 py-2 rounded-lg font-medium hover:bg-green-200 transition-colors"
+            >
+              Перейти на PRO
+            </motion.button>
+            <button className="text-blue-600 hover:text-blue-700 flex items-center space-x-1">
+              <span>Вход</span>
+              <User className="w-4 h-4" />
+            </button>
+            <button className="flex items-center space-x-1">
+              <Flag className="w-4 h-4" />
+              <span className="text-sm">RU</span>
+            </button>
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="p-2 hover:bg-gray-100 rounded-lg"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+// Notification Banner
+export const NotificationBanner = ({ onClose }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 relative"
+    >
+      <button
+        onClick={onClose}
+        className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+      >
+        <X className="w-5 h-5" />
+      </button>
+      <div className="text-blue-900 text-sm">
+        <p className="font-semibold mb-2">Новые возможности | Май 2025</p>
+        <ul className="space-y-1 text-xs">
+          <li>• Приоритет заготовок — назначайте порядок использования заготовок</li>
+          <li>• Поле "Материалы" — один расчет для разных типов материалов</li>
+          <li>• Полезный остаток — настройка остатков, пригодных для будущих работ</li>
+        </ul>
+      </div>
+    </motion.div>
+  );
+};
+
+// Collapsible Section Component
+export const CollapsibleSection = ({ title, children, defaultOpen = true, info }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <div className="bg-white rounded-lg border border-gray-200 mb-4">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50 transition-colors"
+      >
+        <div className="flex items-center space-x-2">
+          {isOpen ? (
+            <ChevronDown className="w-4 h-4 text-gray-600" />
+          ) : (
+            <ChevronRight className="w-4 h-4 text-gray-600" />
+          )}
+          <span className="font-medium text-gray-900">{title}</span>
+        </div>
+        {info && (
+          <div className="text-xs text-gray-500">{info}</div>
+        )}
+      </button>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          className="px-4 pb-4"
+        >
+          {children}
+        </motion.div>
+      )}
+    </div>
+  );
+};
+
+// Tab Component
+export const TabSection = ({ children }) => {
+  return (
+    <div className="mb-6">
+      <div className="flex space-x-1 mb-4">
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-lg border border-blue-200"
+        >
+          <Upload className="w-4 h-4" />
+          <span>Импорт</span>
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          className="flex items-center space-x-2 px-4 py-2 bg-gray-50 text-gray-600 rounded-lg border border-gray-200 hover:bg-gray-100"
+        >
+          <Settings className="w-4 h-4" />
+          <span>Настройки</span>
+        </motion.button>
+      </div>
+      {children}
+    </div>
+  );
+};
+
+// Data Table Component
+export const DataTable = ({ 
+  title, 
+  columns, 
+  data, 
+  onAddRow, 
+  onDeleteRow, 
+  downloadButton = false,
+  addButtonText = "ДОБАВИТЬ ЗАГОТОВКУ"
+}) => {
+  return (
+    <CollapsibleSection 
+      title={`${title}:`}
+      info={downloadButton && <Download className="w-4 h-4" />}
+    >
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="bg-blue-100 text-blue-900 text-sm">
+              {columns.map((col, index) => (
+                <th key={index} className="px-4 py-2 text-left font-medium">
+                  {col.label}
+                  {col.required && <span className="text-green-500">*</span>}
+                </th>
+              ))}
+              <th className="px-4 py-2 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((row, rowIndex) => (
+              <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-blue-50' : 'bg-white'}>
+                {columns.map((col, colIndex) => (
+                  <td key={colIndex} className="px-4 py-2">
+                    <input
+                      type={col.type || 'text'}
+                      value={row[col.key]}
+                      className="w-full border-none bg-transparent text-sm focus:outline-none focus:ring-1 focus:ring-blue-300 rounded px-2 py-1"
+                      placeholder={col.placeholder}
+                    />
+                  </td>
+                ))}
+                <td className="px-4 py-2">
+                  <button
+                    onClick={() => onDeleteRow(rowIndex)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
+      <div className="flex space-x-2 mt-4">
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={onAddRow}
+          className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+        >
+          <Plus className="w-4 h-4" />
+          <span>{addButtonText}</span>
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="px-4 py-3 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors"
+        >
+          <Settings className="w-4 h-4" />
+        </motion.button>
+      </div>
+    </CollapsibleSection>
+  );
+};
+
+// Calculate Button Component
+export const CalculateButton = () => {
+  return (
+    <motion.button
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="w-full bg-green-500 text-white px-6 py-4 rounded-lg font-bold text-lg hover:bg-green-600 transition-colors flex items-center justify-center space-x-2"
+    >
+      <span>РАСКРОЙ</span>
+      <div className="w-6 h-6 bg-white bg-opacity-20 rounded flex items-center justify-center">
+        <div className="w-3 h-3 bg-white rounded"></div>
+      </div>
+    </motion.button>
+  );
+};
+
+// FAQ Section Component
+export const FAQSection = () => {
+  const [openFAQ, setOpenFAQ] = useState(0);
+
+  const faqs = [
+    {
+      question: "Что делает этот калькулятор?",
+      answer: "SmartCut.Pro – это удобный онлайн калькулятор для оптимального линейного раскроя материалов. Наш алгоритм помогает сократить отходы и максимально эффективно использовать заготовки, обеспечивая точность и экономию. Просто укажите размеры исходных изделий и необходимых деталей – система мгновенно рассчитает наилучшую схему раскроя."
+    },
+    {
+      question: "Как использовать калькулятор?",
+      answer: "Просто добавьте ваши заготовки с размерами и количеством, затем укажите необходимые отрезки. Нажмите кнопку 'РАСКРОЙ' для получения оптимальной схемы."
+    },
+    {
+      question: "Какие материалы поддерживаются?",
+      answer: "Калькулятор подходит для любых линейных материалов: доски, трубы, профили, ткани и многое другое."
+    }
+  ];
+
+  return (
+    <div className="bg-gray-50 py-12 mt-12">
+      <div className="max-w-4xl mx-auto px-4">
+        <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">
+          Часто задаваемые вопросы
+        </h2>
+        
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <motion.div
+              key={index}
+              initial={false}
+              className="bg-white rounded-lg shadow-sm border border-gray-200"
+            >
+              <button
+                onClick={() => setOpenFAQ(openFAQ === index ? -1 : index)}
+                className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors rounded-lg"
+              >
+                <span className="font-medium text-gray-900">{faq.question}</span>
+                {openFAQ === index ? (
+                  <ChevronDown className="w-5 h-5 text-gray-600" />
+                ) : (
+                  <ChevronRight className="w-5 h-5 text-gray-600" />
+                )}
+              </button>
+              
+              {openFAQ === index && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="px-6 pb-4"
+                >
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </motion.div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Main SmartCut Application Component
+export const SmartCutApp = () => {
+  const [showNotification, setShowNotification] = useState(true);
+  
+  // Mock data for workpieces
+  const [workpieces, setWorkpieces] = useState([
+    { length: "6000", quantity: "∞", name: "", priority: "0" },
+    { length: "", quantity: "∞", name: "", priority: "0" }
+  ]);
+
+  // Mock data for cuts
+  const [cuts, setCuts] = useState([
+    { length: "2520", quantity: "7", name: "" },
+    { length: "1900", quantity: "5", name: "" },
+    { length: "1180", quantity: "10", name: "" },
+    { length: "", quantity: "", name: "" }
+  ]);
+
+  const workpieceColumns = [
+    { key: 'index', label: '№', type: 'text' },
+    { key: 'length', label: 'ДЛИНА ЗАГОТОВКИ', type: 'number', required: true },
+    { key: 'quantity', label: 'КОЛИЧЕСТВО', type: 'text' },
+    { key: 'name', label: 'НАЗВАНИЕ', type: 'text' },
+    { key: 'priority', label: 'ПРИОРИТЕТ', type: 'number' }
+  ];
+
+  const cutColumns = [
+    { key: 'index', label: '№', type: 'text' },
+    { key: 'length', label: 'ДЛИНА ОТРЕЗКА', type: 'number' },
+    { key: 'quantity', label: 'КОЛИЧЕСТВО', type: 'number' },
+    { key: 'name', label: 'НАЗВАНИЕ', type: 'text', required: true }
+  ];
+
+  const addWorkpiece = () => {
+    setWorkpieces([...workpieces, { length: "", quantity: "∞", name: "", priority: "0" }]);
+  };
+
+  const deleteWorkpiece = (index) => {
+    setWorkpieces(workpieces.filter((_, i) => i !== index));
+  };
+
+  const addCut = () => {
+    setCuts([...cuts, { length: "", quantity: "", name: "" }]);
+  };
+
+  const deleteCut = (index) => {
+    setCuts(cuts.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-8"
+        >
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+            Калькулятор оптимального раскроя
+          </h1>
+          <p className="text-lg text-gray-600">
+            Оптимизируйте использование материалов и сокращайте отходы
+          </p>
+        </motion.div>
+
+        {/* Notification Banner */}
+        {showNotification && (
+          <NotificationBanner onClose={() => setShowNotification(false)} />
+        )}
+
+        {/* How to use section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mb-8"
+        >
+          <h2 className="text-lg font-semibold text-blue-600 mb-4">
+            Как пользоваться? (видео)
+          </h2>
+        </motion.div>
+
+        {/* Tab Section */}
+        <TabSection />
+
+        {/* Workpieces Table */}
+        <DataTable
+          title="Заготовки / Склад"
+          columns={workpieceColumns}
+          data={workpieces.map((item, index) => ({ ...item, index: index + 1 }))}
+          onAddRow={addWorkpiece}
+          onDeleteRow={deleteWorkpiece}
+          downloadButton={true}
+          addButtonText="ДОБАВИТЬ ЗАГОТОВКУ"
+        />
+
+        {/* Cuts Table */}
+        <DataTable
+          title="Отрезки"
+          columns={cutColumns}
+          data={cuts.map((item, index) => ({ ...item, index: index + 1 }))}
+          onAddRow={addCut}
+          onDeleteRow={deleteCut}
+          downloadButton={true}
+          addButtonText="ДОБАВИТЬ ОТРЕЗОК"
+        />
+
+        {/* Calculate Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mt-8"
+        >
+          <CalculateButton />
+        </motion.div>
+      </main>
+
+      {/* FAQ Section */}
+      <FAQSection />
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 py-8 mt-12">
+        <div className="max-w-4xl mx-auto px-4 text-center text-gray-600">
+          <p>&copy; 2025 SmartCut.Pro - Калькулятор оптимального раскроя материалов</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
