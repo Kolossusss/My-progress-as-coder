@@ -239,7 +239,148 @@ export const DataTable = ({
   );
 };
 
-// Calculate Button Component
+// Tab Content Component
+export const TabContent = ({ activeTab }) => {
+  switch (activeTab) {
+    case 'import':
+      return (
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-4">
+          <h3 className="text-lg font-semibold mb-4">Импорт данных</h3>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">Загрузить файл заготовок:</label>
+              <input 
+                type="file" 
+                accept=".csv,.xlsx,.txt"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Загрузить файл отрезков:</label>
+              <input 
+                type="file" 
+                accept=".csv,.xlsx,.txt"
+                className="w-full p-2 border border-gray-300 rounded-lg"
+              />
+            </div>
+            <p className="text-sm text-gray-600">Поддерживаемые форматы: CSV, XLSX, TXT</p>
+          </div>
+        </div>
+      );
+    
+    case 'settings':
+      return (
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-4">
+          <h3 className="text-lg font-semibold mb-4">Настройки раскроя</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">Толщина пропила (kerf):</label>
+              <input type="number" defaultValue="3" className="w-full p-2 border border-gray-300 rounded-lg" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Минимальный остаток:</label>
+              <input type="number" defaultValue="100" className="w-full p-2 border border-gray-300 rounded-lg" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Алгоритм оптимизации:</label>
+              <select className="w-full p-2 border border-gray-300 rounded-lg">
+                <option>Максимальное использование</option>
+                <option>Минимум отходов</option>
+                <option>Минимум заготовок</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Приоритет остатков:</label>
+              <input type="checkbox" className="mr-2" />
+              <span className="text-sm">Сохранять полезные остатки</span>
+            </div>
+          </div>
+        </div>
+      );
+    
+    case 'materials':
+      return (
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-4">
+          <h3 className="text-lg font-semibold mb-4">Управление материалами</h3>
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">Тип материала:</label>
+                <select className="w-full p-2 border border-gray-300 rounded-lg">
+                  <option>Доска</option>
+                  <option>Профиль</option>
+                  <option>Труба</option>
+                  <option>Лист</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Стоимость за метр:</label>
+                <input type="number" placeholder="0" className="w-full p-2 border border-gray-300 rounded-lg" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Единица измерения:</label>
+                <select className="w-full p-2 border border-gray-300 rounded-lg">
+                  <option>мм</option>
+                  <option>см</option>
+                  <option>м</option>
+                </select>
+              </div>
+            </div>
+            <div className="bg-green-50 p-4 rounded-lg">
+              <p className="text-sm text-green-700">💰 Экономия материалов: функция автоматически рассчитает стоимость и покажет экономию!</p>
+            </div>
+          </div>
+        </div>
+      );
+    
+    case 'export':
+      return (
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-4">
+          <h3 className="text-lg font-semibold mb-4">Экспорт результатов</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="font-medium">Форматы экспорта:</h4>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" defaultChecked />
+                <span>PDF схема раскроя</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" defaultChecked />
+                <span>Excel таблица</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" />
+                <span>CSV файл</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" />
+                <span>DXF чертеж</span>
+              </label>
+            </div>
+            <div className="space-y-3">
+              <h4 className="font-medium">Дополнительные опции:</h4>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" defaultChecked />
+                <span>Показать размеры</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" />
+                <span>Включить остатки</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" />
+                <span>Добавить примечания</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      );
+    
+    default:
+      return null;
+  }
+};
 export const CalculateButton = () => {
   return (
     <motion.button
