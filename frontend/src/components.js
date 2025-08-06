@@ -128,26 +128,36 @@ export const CollapsibleSection = ({ title, children, defaultOpen = true, info }
 };
 
 // Tab Component
-export const TabSection = ({ children }) => {
+export const TabSection = ({ activeTab, setActiveTab }) => {
+  const tabs = [
+    { id: 'import', label: 'Импорт', icon: Upload },
+    { id: 'settings', label: 'Настройки', icon: Settings },
+    { id: 'materials', label: 'Материалы', icon: () => <div className="w-4 h-4 bg-current rounded-sm"></div> },
+    { id: 'export', label: 'Экспорт', icon: Download }
+  ];
+
   return (
     <div className="mb-6">
-      <div className="flex space-x-1 mb-4">
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          className="flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-lg border border-blue-200"
-        >
-          <Upload className="w-4 h-4" />
-          <span>Импорт</span>
-        </motion.button>
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          className="flex items-center space-x-2 px-4 py-2 bg-gray-50 text-gray-600 rounded-lg border border-gray-200 hover:bg-gray-100"
-        >
-          <Settings className="w-4 h-4" />
-          <span>Настройки</span>
-        </motion.button>
+      <div className="flex flex-wrap gap-1 mb-4">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <motion.button
+              key={tab.id}
+              whileHover={{ scale: 1.02 }}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg border transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-blue-50 text-blue-700 border-blue-200'
+                  : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </motion.button>
+          );
+        })}
       </div>
-      {children}
     </div>
   );
 };
